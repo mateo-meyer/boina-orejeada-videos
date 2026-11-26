@@ -5,7 +5,7 @@ FIX = {"¿Sabes": "¿Sabés", "Maté?": "Mate?", "Borani,": "guaraní,", "Huacur
        "Andrésito.": "Andresito.", "misiones": "Misiones", "optó": "adoptó", "perreo.": "apellido.",
        "Defende": "Defendió", "se": "cebés", "desmate,": "mate,", "acuérdate": "acordate", "Andreacito.": "Andresito."}
 CLAVE = {"30", "noviembre", "Mate?", "1778,", "Misiones", "Andresito.", "Artigas", "hijo", "increíble.", "último",
-         "gobernador", "indígena", "yerba,", "2015,", "Mate.", "mate,", "Mate,"}
+         "gobernador", "indígena", "yerba,", "yerba.", "2015,", "Mate.", "mate,", "Mate,"}
 def palabras(n, extra_fix=None):
     ws = []
     for a, b, w in tr[n]["words"]:
@@ -29,11 +29,14 @@ w = palabras("IMG_5214"); T.append(dict(archivo="clips/mate/IMG_5214.mp4", inici
     punch=[{"t": 3.38, "z": 1.12}], frases=frases(w, [4, 8, 12]), salida="whipIzq",
     rotulos=[{"texto": "30 de noviembre", "sobre": "RAÍCES", "desde": 0.0, "hasta": 3.3, "estilo": "gancho"}],
     sfx=[sfx("whoosh-suave", 0.0, 0.22), sfx("whoosh-suave", 4.2, 0.38)]))
-# 2. Nacimiento
-w = palabras("IMG_5218"); T.append(dict(archivo="clips/mate/IMG_5218.mp4", inicio=0.0, fin=8.48, cx=0.48, cy=0.4, base=1.0, zoom=1.04,
-    punch=[{"t": 7.6, "z": 1.12}], frases=frases(w, [4, 7, 10, 12]), salida="corte",
-    rotulos=[{"texto": "1778 · Misiones", "desde": 1.35, "hasta": 4.9, "estilo": "dato"}],
+# 2. Nacimiento (cortada en dos: se saca la pausa/trabada entre "guaraní" y "Andrés")
+w = palabras("IMG_5218")
+T.append(dict(archivo="clips/mate/IMG_5218.mp4", inicio=0.0, fin=4.56, cx=0.48, cy=0.4, base=1.0, zoom=1.03,
+    frases=frases(w[:10], [4, 7]), salida="corte",
+    rotulos=[{"texto": "1778 · Misiones", "desde": 1.35, "hasta": 4.56, "estilo": "dato"}],
     sfx=[sfx("golpe-grave", 1.38, 0.55), sfx("tick", 1.35, 0.5)]))
+T.append(dict(archivo="clips/mate/IMG_5218.mp4", inicio=5.57, fin=8.48, cx=0.48, cy=0.4, base=1.12, zoom=1.15,
+    punch=[{"t": 7.6, "z": 1.1}], frases=frases(w[10:], [2]), salida="corte"))
 # 3. Artigas
 w = palabras("IMG_5220_2"); T.append(dict(archivo="clips/mate/IMG_5220_2.mp4", inicio=0.35, fin=3.0, cx=0.53, cy=0.41, base=1.08, zoom=1.12,
     frases=frases(w, [3, 6]), salida="corte",
@@ -41,18 +44,18 @@ w = palabras("IMG_5220_2"); T.append(dict(archivo="clips/mate/IMG_5220_2.mp4", i
     sfx=[sfx("tick", 0.45, 0.45)]))
 # 4. Giro
 w = palabras("IMG_5215"); T.append(dict(archivo="clips/mate/IMG_5215.mp4", inicio=0.0, fin=2.25, cx=0.49, cy=0.45, base=1.0, zoom=1.02,
-    punch=[{"t": 0.45, "z": 1.32}], frases=frases(w, []), salida="corte",
-    sfx=[sfx("riser", 0.95, 0.42)]))
+    punch=[{"t": 0.45, "z": 1.32}], frases=frases(w, []), salida="corte"))
 # 5. Gobernador
 w = palabras("IMG_5219"); T.append(dict(archivo="clips/mate/IMG_5219.mp4", inicio=0.8, fin=5.95, cx=0.44, cy=0.42, base=1.3, zoom=1.0,
     frases=frases(w, [4, 7, 10]), salida="whipDer",
     sfx=[sfx("golpe-grave", 3.5, 0.5), sfx("whoosh-suave-2", 5.6, 0.36)]))
 # 6. Prisión
-w = palabras("IMG_5220", {"toman": "tomaron", "en": "", "prisión.": "prisionero."})
-w = [x for x in w if x["w"]]
-T.append(dict(archivo="clips/mate/IMG_5220.mp4", inicio=0.4, fin=3.87, cx=0.61, cy=0.42, base=1.0, zoom=1.1,
-    frases=frases(w, [3, 8]), salida="zoom",
-    sfx=[sfx("whoosh-grave", 3.45, 0.45)]))
+# La grabación se corta en "lo tomaron pre-": la toma termina en "la tierra de la yerba".
+w = palabras("IMG_5220")[:8]
+w[-1]["w"] = "yerba."
+T.append(dict(archivo="clips/mate/IMG_5220.mp4", inicio=0.4, fin=3.18, cx=0.61, cy=0.42, base=1.0, zoom=1.1,
+    frases=frases(w, [3]), salida="zoom",
+    sfx=[sfx("whoosh-grave", 2.85, 0.45)]))
 # 7. La ley y el mate en alto
 w = palabras("IMG_5221"); T.append(dict(archivo="clips/mate/IMG_5221.mp4", inicio=0.95, fin=7.2, cx=0.52, cy=0.44, base=1.0, zoom=1.04,
     foco=[{"t": 5.15, "x": 0.52, "y": 0.44, "z": 1.0}, {"t": 5.65, "x": 0.69, "y": 0.56, "z": 1.7},

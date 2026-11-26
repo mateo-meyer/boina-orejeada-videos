@@ -1,5 +1,6 @@
 import { Composition, Still } from "remotion";
 import { Portada, portadaSchema } from "./compositions/Portada";
+import { DiaMate, calculateDiaMateMetadata, diaMateSchema } from "./compositions/DiaMate";
 import { Tradicion, calculateTradicionMetadata, tradicionSchema } from "./compositions/Tradicion";
 import { Capitulo, CierreSolo, PlacaSola, TarjetaDato, calculateCapituloMetadata, capituloSchema, tarjetaSchema } from "./compositions/Capitulo";
 import { ReelPromo, reelPromoSchema } from "./compositions/ReelPromo";
@@ -87,6 +88,17 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={300}
         calculateMetadata={calculateTradicionMetadata}
         defaultProps={{ tomas: [], cierreTitulo: "", cierreBajada: "", duracionCierre: 2, filtro: "" }}
+      />
+      <Composition
+        id="DiaMate"
+        component={DiaMate}
+        schema={diaMateSchema}
+        fps={30}
+        width={1080}
+        height={1920}
+        durationInFrames={300}
+        calculateMetadata={calculateDiaMateMetadata}
+        defaultProps={{ tomas: [], cierreTitulo: "", cierreBajada: "", duracionCierre: 2.2 }}
       />
       <Composition id="TarjetaDato" component={TarjetaDato} schema={tarjetaSchema} fps={30} width={1080} height={1920} durationInFrames={90} defaultProps={{ titulo: "1953", bajada: "Salta" }} />
       <Composition id="PlacaCapitulo" component={PlacaSola} fps={30} width={1080} height={1920} durationInFrames={45} defaultProps={{ serie: "RAÍCES", capitulo: "Capítulo 1", titulo: "Balderrama" }} />

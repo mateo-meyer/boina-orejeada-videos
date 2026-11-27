@@ -126,7 +126,7 @@ const Subtitulo: React.FC<{ palabras: z.infer<typeof frase>; desde: number; y: n
           maxWidth: 840,
           padding: "12px 26px 14px",
           borderRadius: 14,
-          backgroundColor: "rgba(45,48,80,0.88)",
+          backgroundColor: "rgba(45,48,80,0.92)",
           boxShadow: "0 6px 18px rgba(28,26,23,0.28)",
           textAlign: "center",
           lineHeight: 1.15,
@@ -135,7 +135,6 @@ const Subtitulo: React.FC<{ palabras: z.infer<typeof frase>; desde: number; y: n
         }}
       >
         {palabras.map((p, i) => {
-          const dicha = t >= p.a - 0.04;
           const k = interpolate(t, [p.a - 0.04, p.a + 0.1], [0, 1], cl);
           return (
             <span
@@ -148,7 +147,7 @@ const Subtitulo: React.FC<{ palabras: z.infer<typeof frase>; desde: number; y: n
                 fontWeight: p.clave ? 700 : 600,
                 fontSize: p.clave ? 50 : 44,
                 color: p.clave ? brand.colors.cueroClaro : brand.colors.claro,
-                opacity: dicha ? 0.35 + 0.65 * k : 0.35,
+                opacity: 1,
                 transform: `translateY(${(1 - k) * 4}px)`,
               }}
             >

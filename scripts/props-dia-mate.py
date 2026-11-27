@@ -50,12 +50,11 @@ w = palabras("IMG_5219"); T.append(dict(archivo="clips/mate-natural/IMG_5219.mp4
     frases=frases(w, [4, 7, 10]), salida="corte",
     sfx=[sfx("golpe-grave", 3.5, 0.5), sfx("whoosh-suave-2", 5.65, 0.22)]))
 # 6. Prisión
-# La grabación termina justo en "lo tomaron pre-": se usa hasta el último cuadro.
-w = palabras("IMG_5220", {"toman": "tomaron", "en": "", "prisión.": "preso."})
-w = [x for x in w if x["w"]]
-w[-1]["a"], w[-1]["b"] = 3.68, 3.87
-T.append(dict(archivo="clips/mate-natural/IMG_5220.mp4", inicio=0.25, fin=3.87, cx=0.61, cy=0.42, base=1.0, zoom=1.05,
-    frases=frases(w, [3, 8]), salida="corte", sfx=[]))
+# La grabación original termina en "lo tomaron pre-" (palabra cortada en el archivo): la toma termina en "yerba".
+w = palabras("IMG_5220")[:8]
+w[-1]["w"] = "yerba."
+T.append(dict(archivo="clips/mate-natural/IMG_5220.mp4", inicio=0.25, fin=3.1, cx=0.61, cy=0.42, base=1.0, zoom=1.05,
+    frases=frases(w, [3]), salida="corte", sfx=[]))
 # 7. La ley y el mate en alto
 w = palabras("IMG_5221"); T.append(dict(archivo="clips/mate-natural/IMG_5221.mp4", inicio=0.85, fin=7.05, cx=0.52, cy=0.44, base=1.0, zoom=1.04,
     foco=[{"t": 5.15, "x": 0.52, "y": 0.44, "z": 1.0}, {"t": 5.65, "x": 0.69, "y": 0.56, "z": 1.45},

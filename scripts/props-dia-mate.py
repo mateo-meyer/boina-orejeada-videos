@@ -5,7 +5,7 @@ FIX = {"¿Sabes": "¿Sabés", "Maté?": "Mate?", "Borani,": "guaraní,", "Huacur
        "Andrésito.": "Andresito.", "misiones": "Misiones", "optó": "adoptó", "perreo.": "apellido.",
        "Defende": "Defendió", "se": "cebés", "desmate,": "mate,", "acuérdate": "acordate", "Andreacito.": "Andresito."}
 CLAVE = {"30", "noviembre", "Mate?", "1778,", "Misiones", "Andresito.", "Artigas", "hijo", "increíble.", "último",
-         "gobernador", "indígena", "yerba,", "yerba.", "preso.", "2015,", "Mate.", "mate,", "Mate,"}
+         "gobernador", "indígena", "yerba,", "yerba.", "preso.", "prisionero.", "2015,", "Mate.", "mate,", "Mate,"}
 def palabras(n, extra_fix=None):
     ws = []
     for a, b, w in tr[n]["words"]:
@@ -50,11 +50,11 @@ w = palabras("IMG_5219"); T.append(dict(archivo="clips/mate-natural/IMG_5219.mp4
     frases=frases(w, [4, 7, 10]), salida="corte",
     sfx=[sfx("golpe-grave", 3.5, 0.5), sfx("whoosh-suave-2", 5.65, 0.22)]))
 # 6. Prisión
-# La grabación original termina en "lo tomaron pre-" (palabra cortada en el archivo): la toma termina en "yerba".
-w = palabras("IMG_5220")[:8]
-w[-1]["w"] = "yerba."
-T.append(dict(archivo="clips/mate-natural/IMG_5220.mp4", inicio=0.25, fin=3.1, cx=0.61, cy=0.42, base=1.0, zoom=1.05,
-    frases=frases(w, [3]), salida="corte", sfx=[]))
+# Toma completa (IMG_5220 3, la regrabación de Mateo): llega hasta "prisionero".
+w = palabras("IMG_5220_3", {"tomara": "tomaron", "un": ""})
+w = [x for x in w if x["w"]]
+T.append(dict(archivo="clips/mate-natural/IMG_5220_3.mp4", inicio=0.2, fin=4.36, cx=0.61, cy=0.42, base=1.0, zoom=1.05,
+    frases=frases(w, [3, 8]), salida="corte", sfx=[]))
 # 7. La ley y el mate en alto
 w = palabras("IMG_5221"); T.append(dict(archivo="clips/mate-natural/IMG_5221.mp4", inicio=0.85, fin=7.05, cx=0.52, cy=0.44, base=1.0, zoom=1.04,
     foco=[{"t": 5.15, "x": 0.52, "y": 0.44, "z": 1.0}, {"t": 5.65, "x": 0.69, "y": 0.56, "z": 1.45},
